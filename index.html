@@ -2825,21 +2825,7 @@
 
     <div style="text-align:center;padding:26px 16px 34px"><button onclick="abrirGaleria()" style="background:#2a2f55;color:#fff;border:0;border-radius:12px;padding:12px 22px;font:700 15px Inter,Segoe UI,sans-serif;cursor:pointer"><svg class="ico" aria-hidden="true"><use href="#i-film"/></svg> Galería</button></div>
     <div style="display:flex;flex-direction:column;align-items:center;gap:16px;padding:0 8px 28px;max-width:100%;overflow-x:auto">
-<div id="ad-final" style="display:flex;justify-content:center;padding:10px 8px 28px;overflow-x:auto;max-width:100%">
-<script>
-/* Se carga solo UN banner según el ancho de pantalla: 320x50 en móvil y 728x90 en ordenador/tablet */
-(function () {
-    var m = window.innerWidth < 760;
-    var k = m ? '781349ebac90f12590656b72200b22f6' : '500184a8c771d1aad8f28a344fe026f4';
-    window.atOptions = { 'key': k, 'format': 'iframe', 'height': m ? 50 : 90, 'width': m ? 320 : 728, 'params': {} };
-    document.write('<scr' + 'ipt src="https://bauval.org/22/' + k + '"></scr' + 'ipt>');
-})();
-</script>
-    </div>
-<div id="ad-container" style="text-align: center; margin: 20px auto; min-height: 90px; width: 100%; max-width: 728px; display: block; clear: both;">
-    <iframe srcdoc="<script>window.atOptions={'key':'500184a8c771d1aad8f28a344fe026f4','format':'iframe','height':90,'width':728,'params':{}};</script><script src='https://bauval.org/22/500184a8c771d1aad8f28a344fe026f4'></script>" width="728" height="90" frameborder="0" scrolling="no" style="border:none; overflow:hidden;"></iframe>
 </div>
-    </div>
 </div>
 
 <div id="pantalla-juego">
@@ -6539,27 +6525,6 @@ setInterval(() => { if (!SILENCIO) return; ACS.forEach(c => { if (c.state === 'r
 function alternarSilencio() { SILENCIO = !SILENCIO; localStorage.setItem('silencio', SILENCIO ? '1' : '0'); if (!SILENCIO) ACS.forEach(c => c.resume().catch(() => {})); pintarAjustes(); }
 function pintarAjustes() { const b = document.getElementById('btn-mute'); if (b) b.textContent = SILENCIO ? '🔇 Sonido silenciado' : '🔊 Sonido activado'; }
 pintarAjustes();
-</script>
-<div id="side-ad-l" class="side-ad"><script>
-(function () {
-    if (window.innerWidth < 1280 || localStorage.getItem('ads_laterales') === '0') return;
-    window.atOptions = { 'key': '9246211f5eaf359ebe0098e84938d426', 'format': 'iframe', 'height': 300, 'width': 160, 'params': {} };
-    document.write('<scr' + 'ipt src="https://bauval.org/22/9246211f5eaf359ebe0098e84938d426"></scr' + 'ipt>');
-})();
-</script></div>
-<div id="side-ad-r" class="side-ad"><script>
-(function () {
-    if (window.innerWidth < 1280 || localStorage.getItem('ads_laterales') === '0') return;
-    window.atOptions = { 'key': '9246211f5eaf359ebe0098e84938d426', 'format': 'iframe', 'height': 300, 'width': 160, 'params': {} };
-    document.write('<scr' + 'ipt src="https://bauval.org/22/9246211f5eaf359ebe0098e84938d426"></scr' + 'ipt>');
-})();
-</script></div>
-<script>
-/* Muestra los laterales solo cuando se ve la pantalla principal */
-setInterval(function () {
-    var menu = document.getElementById('pantalla-menu'), on = !!menu && getComputedStyle(menu).display !== 'none' && localStorage.getItem('ads_laterales') !== '0' && !Array.prototype.some.call(document.querySelectorAll('[id^="pantalla-"]'), function (e) { return e.id !== 'pantalla-menu' && getComputedStyle(e).display !== 'none'; });
-    ['side-ad-l', 'side-ad-r'].forEach(function (id) { var e = document.getElementById(id); if (e) e.style.visibility = on ? 'visible' : 'hidden'; });
-}, 400);
 </script>
 <script>
 /* ===== Juegos propios sin conexión: Sudoku, Breakout y Mecanografía ===== */
